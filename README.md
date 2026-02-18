@@ -19,7 +19,7 @@ sequenceDiagram
     Backend->>Range: GET /v1/risk/address?address={user}
     Range-->>Backend: { riskScore, riskLevel, reasoning }
 
-    alt riskScore >= 10
+    alt riskScore > 9
         Backend-->>User: Rejected (score too high)
     else riskScore < 10
         Backend->>Backend: Generate riskCallId
